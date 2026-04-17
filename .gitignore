@@ -1,0 +1,22 @@
+# Chrome Extension Build Artifacts
+*.zip
+*.crx
+temp_build_staging/
+youtube-reloader-production.zip
+
+# Node modules (Future-proofing)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS meta files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo

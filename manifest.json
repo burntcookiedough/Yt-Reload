@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Error Auto-Reloader",
+  "version": "2.3",
+  "description": "Automatically reloads YouTube videos when an error message is detected.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icon128.png",
+    "32": "icon128.png",
+    "48": "icon128.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube Auto-Reloader",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon128.png",
+      "24": "icon128.png",
+      "32": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
