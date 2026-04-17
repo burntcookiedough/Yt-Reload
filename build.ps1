@@ -1,12 +1,11 @@
 $ErrorActionPreference = "Stop"
-$sourcePath = "f:\Yt-Reload"
-$zipPath = "f:\Yt-Reload\youtube-reloader-production.zip"
+$sourcePath = $PSScriptRoot
+$zipPath = Join-Path $sourcePath "youtube-reloader-production.zip"
 
 If (Test-Path $zipPath) {
     Remove-Item $zipPath -Force
 }
 
-# Strict whitelist prevents uploading hidden system files, .git files, or our build script itself into the Chrome Store production zip.
 $filesToInclude = @(
     "manifest.json",
     "content.js",
@@ -18,24 +17,24 @@ $filesToInclude = @(
     "icon128.png"
 )
 
-$tempPath = "$sourcePath\temp_build_staging"
+$tempPath = Join-Path $sourcePath "temp_build_staging"
 If (Test-Path $tempPath) { Remove-Item $tempPath -Force -Recurse }
 New-Item -ItemType Directory -Path $tempPath | Out-Null
 
-Write-Host "Staging Extension Files..."
+Write-Host "Staging extension files..."
 foreach ($file in $filesToInclude) {
-    $filePath = "$sourcePath\$file"
+    $filePath = Join-Path $sourcePath $file
     if (Test-Path $filePath) {
         Copy-Item $filePath -Destination $tempPath -Force
     } else {
-        Write-Warning "File Missing from Product Release constraints: $filePath"
+        Write-Warning "Missing from release: $file"
     }
 }
 
-Write-Host "Compressing to Production Distributable $zipPath..."
+Write-Host "Compressing to $zipPath..."
 Compress-Archive -Path "$tempPath\*" -DestinationPath $zipPath -Force
 
-Write-Host "Cleaning up staging artifacts..."
+Write-Host "Cleaning staging directory..."
 Remove-Item $tempPath -Force -Recurse
 
-Write-Host "Build Complete! Ready for Chrome Web Store upload."
+Write-Host "Build complete."
